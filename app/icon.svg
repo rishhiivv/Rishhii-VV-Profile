@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <path d="M8 4 H56 V44 L32 60 L8 44 Z" fill="#0B0B0C" stroke="#F5C518" stroke-width="3" />
+  <rect x="8" y="4" width="48" height="6" fill="#DC0000" />
+  <text
+    x="50%"
+    y="56%"
+    dominant-baseline="middle"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    font-family="Arial Narrow, Inter, sans-serif"
+    font-size="24"
+    font-weight="700"
+    letter-spacing="1"
+  >
+    RV
+  </text>
+</svg>

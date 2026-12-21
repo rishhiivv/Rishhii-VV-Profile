@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Light mode — Ferrari Pearl & Obsidian */
+  --surface-primary: #f6f6f6;
+  --surface-secondary: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-carbon: #0b0b0c;
+  --ink-primary: #111113;
+  --ink-secondary: #4e4e55;
+  --ink-tertiary: #73737c;
+  --rosso: #dc0000;
+  --rosso-bright: #ef1a2d;
+  --rosso-hover: #b30000;
+  --giallo: #d9a700;
+  --hairline: #dfdfe3;
+  --hairline-strong: #c2c2c9;
+  --nav-bg: rgba(246, 246, 246, 0.92);
+  --cta-bg: #dc0000;
+  --cta-ink: #ffffff;
+}
+
+.dark {
+  /* Default Ferrari dark mode — Obsidian Carbon, Rosso Corsa & Giallo Modena */
+  --surface-primary: #070709;
+  --surface-secondary: #0e0e12;
+  --surface-elevated: #15151b;
+  --surface-carbon: #070709;
+  --ink-primary: #f4f4f5;
+  --ink-secondary: #a8a8b2;
+  --ink-tertiary: #7b7b86;
+  --rosso: #ef1a2d;
+  --rosso-bright: #ff2f42;
+  --rosso-hover: #dc0000;
+  --giallo: #f5c518;
+  --hairline: rgba(255, 255, 255, 0.12);
+  --hairline-strong: rgba(255, 255, 255, 0.3);
+  --nav-bg: rgba(7, 7, 9, 0.88);
+  --cta-bg: #dc0000;
+  --cta-ink: #ffffff;
+}
+
+@theme inline {
+  --color-surface: var(--surface-primary);
+  --color-surface-alt: var(--surface-secondary);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-carbon: var(--surface-carbon);
+  --color-ink: var(--ink-primary);
+  --color-ink-muted: var(--ink-secondary);
+  --color-ink-subtle: var(--ink-tertiary);
+  --color-rosso: var(--rosso);
+  --color-rosso-bright: var(--rosso-bright);
+  --color-rosso-hover: var(--rosso-hover);
+  --color-giallo: var(--giallo);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-cta: var(--cta-bg);
+  --color-cta-ink: var(--cta-ink);
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-barlow), var(--font-inter), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface-primary);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--surface-primary);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::selection {
+  background-color: rgba(220, 0, 0, 0.25);
+  color: #ffffff;
+}
+
+.ferrari-nav-blur {
+  background-color: var(--nav-bg);
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+}
+
+/* Subtle diagonal motorsport grid texture used sparingly on dark hero bands */
+.carbon-weave {
+  background-image: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.03) 25%,
+      transparent 25%,
+      transparent 50%,
+      rgba(255, 255, 255, 0.03) 50%,
+      rgba(255, 255, 255, 0.03) 75%,
+      transparent 75%,
+      transparent
+    );
+  background-size: 16px 16px;
+}
+
+/* 3D showroom utilities */
+.perspective-stage {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.ferrari-grid-floor {
+  background-image:
+    linear-gradient(to right, rgba(239, 26, 45, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.rpm-gradient {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    #f5c518 48%,
+    #ef1a2d 82%,
+    #ff2f42 100%
+  );
+}
+
+.kinetic-stripe {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    transparent,
+    transparent 12px,
+    rgba(239, 26, 45, 0.07) 12px,
+    rgba(239, 26, 45, 0.07) 24px
+  );
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--rosso);
+  outline-offset: 2px;
+}
